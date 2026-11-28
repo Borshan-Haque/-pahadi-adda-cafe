@@ -1,0 +1,45 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# raw source videos in root (optimized copies live in public/videos/)
+/*.mp4
+
+# Original source videos
+/5898881-sd_338_640_25fps.mp4
+/13681642_1920_1080_50fps.mp4
+/19068575-uhd_2160_3840_60fps.mp4
+/17272658_1080_1920_25fps.mp4

@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine: #192C24;
+  --color-forest: #101D18;
+  --color-parchment: #F1E7D4;
+  --color-parchment-dark: #E4D5BA;
+  --color-wood: #563A2B;
+  --color-terracotta: #A34C36;
+  --color-gold: #C5A36B;
+  --color-mist: #A9B6AF;
+  --color-charcoal: #171916;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #101D18;
+    color: #F1E7D4;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #101D18;
+    color: #F1E7D4;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #C5A36B;
+    color: #101D18;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C5A36B;
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis smooth scroll integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Editorial textures & patterns */
+.bg-parchment-texture {
+  background-color: #F1E7D4;
+  background-image:
+    radial-gradient(rgba(86, 58, 43, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(25, 44, 36, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.bg-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+.dhaka-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #A34C36 0px,
+    #A34C36 6px,
+    #C5A36B 6px,
+    #C5A36B 12px,
+    #192C24 12px,
+    #192C24 18px,
+    #F1E7D4 18px,
+    #F1E7D4 22px
+  );
+}
+
+.dhaka-border-subtle {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(163, 76, 54, 0.65) 0px,
+    rgba(163, 76, 54, 0.65) 8px,
+    rgba(197, 163, 107, 0.65) 8px,
+    rgba(197, 163, 107, 0.65) 16px,
+    rgba(25, 44, 36, 0.75) 16px,
+    rgba(25, 44, 36, 0.75) 24px
+  );
+}
+
+/* Fluid typography */
+.text-fluid-hero {
+  font-size: clamp(2.75rem, 6.2vw, 5.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.text-fluid-display {
+  font-size: clamp(2.25rem, 4.5vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.text-fluid-sub {
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.25;
+}
+
+/* Subtle steam animation */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-48px) scaleX(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-steam {
+  animation: steam-rise 4.8s ease-in-out infinite;
+}
+
+.animate-steam-delayed {
+  animation: steam-rise 5.6s ease-in-out 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-steam,
+  .animate-steam-delayed {
+    animation: none;
+    opacity: 0.15;
+  }
+}
